@@ -1,9 +1,11 @@
-# LeFlow: Latent Path Flow Planning for LeWorldModel
+# LeFlow: Fast Planning with LeWorldModel via Flow Matching
 
-LeFlow adds a learned goal-conditioned planner on top of a frozen
-[LeWorldModel](https://arxiv.org/pdf/2603.19312v1) backbone. Instead of running
-test-time CEM over actions, LeFlow first generates a latent future path and then
-uses inverse dynamics to convert latent transitions into action chunks.
+Hsiang-Wei Huang, Jianxu Shangguan, Junbin Lu, Huayu Wang, Yuanjun Chai, and Jenq-Neng Hwang
+
+[Paper (arXiv v2)](https://arxiv.org/abs/2608.24855v2) · [Project page](https://hsiangwei0903.github.io/LeFlow-website/)
+
+LeFlow uses flow matching for goal-conditioned visual planning with a frozen
+[LeWorldModel](https://arxiv.org/abs/2603.19312). It samples latent paths, decodes them into action sequences with inverse dynamics, and ranks the candidates by rolling them out in the frozen world model. Across four pixel-control benchmarks, LeFlow improves success over CEM and achieves end-to-end speedups of 4.5× to 14.4×.
 
 This repository builds on the original LeWorldModel codebase, plus
 `stable-worldmodel` for datasets, environments, policies, and evaluation.
@@ -251,7 +253,7 @@ PLANNER_CHECKPOINT=leflow/pusht/latent_planner.pt,HORIZON=5,NUM_EVAL=50 \
 
 ## Citation
 
-This code builds on LeWorldModel:
+Citations for LeFlow and its LeWorldModel backbone:
 
 ```bibtex
 @article{maes_lelidec2026lewm,
@@ -261,13 +263,13 @@ This code builds on LeWorldModel:
   year={2026}
 }
 
-@misc{huang2026leflowgenerativelatentflow,
-      title={LeFlow: Generative Latent Flow Planning for World Models}, 
-      author={Hsiang-Wei Huang and Jianxu Shangguan and Junbin Lu and Jenq-Neng Hwang},
+@misc{huang2026leflow,
+      title={LeFlow: Fast Planning with LeWorldModel via Flow Matching},
+      author={Hsiang-Wei Huang and Jianxu Shangguan and Junbin Lu and Huayu Wang and Yuanjun Chai and Jenq-Neng Hwang},
       year={2026},
       eprint={2608.24855},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2608.24855}, 
+      url={https://arxiv.org/abs/2608.24855v2},
 }
 ```
